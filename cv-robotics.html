@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilal Saqib — Robotics & IoT CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root {
+  --bg:      #050a0f;
+  --bg2:     #080f17;
+  --panel:   #0d1620;
+  --panel2:  #111e2e;
+  --accent:  #00d4ff;
+  --accent2: #0055cc;
+  --text:    #e0eaf5;
+  --text2:   #8aa0b8;
+  --border:  rgba(0,212,255,0.18);
+  --glow:    0 0 24px rgba(0,212,255,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none; z-index:9999;
+}
+
+.grid-bg {
+  position:fixed; inset:0;
+  background-image: linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  animation: gridMove 20s linear infinite;
+  pointer-events:none; z-index:0;
+}
+@keyframes gridMove { to { background-position:50px 50px; } }
+
+/* ── TOP BAR ── */
+.top-bar {
+  position:fixed; top:0; left:0; right:0;
+  z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%; height:60px;
+  background:rgba(5,10,15,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.top-bar-logo {
+  font-family:'Orbitron',monospace;
+  font-size:0.9rem; font-weight:900;
+  color:var(--accent); letter-spacing:3px;
+  text-decoration:none; text-shadow:var(--glow);
+}
+.top-bar-logo span { color:#ff6b35; }
+
+.top-bar-actions { display:flex; align-items:center; gap:10px; }
+
+.back-btn {
+  font-family:'Orbitron',monospace;
+  font-size:0.6rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:7px 16px;
+  background:transparent; color:var(--text2);
+  border:1px solid var(--border); border-radius:2px;
+  cursor:pointer; text-decoration:none;
+  transition:all 0.3s;
+}
+.back-btn:hover { color:var(--accent); border-color:var(--accent); }
+
+.download-btn {
+  font-family:'Orbitron',monospace;
+  font-size:0.6rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:7px 18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#000;
+  border:none; border-radius:2px;
+  cursor:pointer; transition:all 0.3s;
+  display:flex; align-items:center; gap:6px;
+}
+.download-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,212,255,0.4); }
+
+.cv-type-badge {
+  display:flex; align-items:center; gap:8px;
+  padding:4px 12px;
+  background:rgba(0,212,255,0.07);
+  border:1px solid rgba(0,212,255,0.25);
+  border-radius:20px;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem; color:var(--accent);
+  letter-spacing:1px;
+}
+
+/* ── PAGE WRAP ── */
+.cv-page-wrap {
+  padding-top:80px;
+  padding-bottom:60px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative; z-index:1;
+}
+
+/* ── CV CARD ── */
+#cvCard {
+  width:100%;
+  max-width:860px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,0.5), var(--glow);
+  margin:0 16px;
+}
+
+/* ── HEADER ── */
+.cv-header {
+  display:grid;
+  grid-template-columns:200px 1fr;
+  background:var(--bg2);
+  border-bottom:2px solid var(--accent);
+  position:relative; overflow:hidden;
+}
+.cv-header::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));
+}
+
+.cv-photo-col {
+  padding:28px 20px;
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+  border-right:1px solid var(--border);
+  background:rgba(0,212,255,0.02);
+}
+
+.cv-photo-ring {
+  position:relative;
+  width:130px; height:130px;
+}
+.cv-photo-ring::before {
+  content:'';
+  position:absolute; inset:-3px;
+  border-radius:50%;
+  background:conic-gradient(var(--accent),var(--accent2),var(--accent));
+  animation:spinRing 5s linear infinite;
+  z-index:0;
+}
+@keyframes spinRing { to { transform:rotate(360deg); } }
+
+.cv-photo {
+  position:relative; z-index:1;
+  width:130px; height:130px;
+  border-radius:50%; overflow:hidden;
+  border:3px solid var(--bg2);
+  background:var(--panel2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem;
+}
+.cv-photo img { width:100%; height:100%; object-fit:cover; }
+
+.cv-contact-mini {
+  width:100%; display:flex; flex-direction:column; gap:6px;
+}
+.cv-contact-item {
+  display:flex; align-items:flex-start; gap:7px;
+  font-size:0.72rem; color:var(--text2);
+  font-family:'Space Mono',monospace;
+  line-height:1.4;
+}
+.ci-icon { font-size:0.78rem; min-width:14px; margin-top:1px; }
+.cv-contact-item a { color:var(--accent); text-decoration:none; font-size:0.68rem; word-break:break-all; }
+.cv-contact-item a:hover { text-decoration:underline; }
+
+/* Right: name */
+.cv-name-col {
+  padding:28px 28px 22px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.cv-label {
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem; color:var(--accent);
+  letter-spacing:4px; text-transform:uppercase; margin-bottom:6px;
+}
+.cv-name {
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.5rem,2.8vw,2.2rem);
+  font-weight:900; color:#fff;
+  line-height:1.1; margin-bottom:5px;
+}
+.cv-name span { color:var(--accent); }
+.cv-role {
+  font-family:'Orbitron',monospace;
+  font-size:clamp(0.62rem,1.1vw,0.8rem);
+  color:var(--text2); letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:12px;
+}
+.cv-tagline {
+  font-size:0.88rem; color:var(--text2);
+  line-height:1.65; margin-bottom:14px;
+  max-width:480px;
+}
+.cv-tagline strong { color:var(--text); }
+
+.cv-top-skills {
+  display:flex; flex-wrap:wrap; gap:6px;
+}
+.cv-skill-pill {
+  padding:3px 10px;
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.25);
+  border-radius:2px;
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem; color:var(--accent);
+  letter-spacing:1px;
+}
+
+/* ── BODY ── */
+.cv-body {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+
+.cv-col {
+  padding:20px 22px;
+}
+.cv-col:first-child {
+  border-right:1px solid var(--border);
+}
+
+/* ── SECTION TITLE ── */
+.cv-section-title {
+  display:flex; align-items:center; gap:8px;
+  font-family:'Orbitron',monospace;
+  font-size:0.68rem; font-weight:700;
+  color:var(--accent); letter-spacing:3px;
+  text-transform:uppercase;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:12px; margin-top:18px;
+}
+.cv-col > .cv-section-title:first-child { margin-top:0; }
+.st-icon { font-size:0.85rem; }
+
+/* ── ENTRIES ── */
+.cv-entry {
+  margin-bottom:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(0,212,255,0.06);
+}
+.cv-entry:last-of-type { border-bottom:none; }
+
+.cv-entry-header {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:8px; margin-bottom:3px;
+}
+.cv-entry-title {
+  font-family:'Orbitron',monospace;
+  font-size:0.72rem; font-weight:700;
+  color:var(--text); line-height:1.3;
+}
+.cv-entry-date {
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem; color:var(--accent);
+  white-space:nowrap; flex-shrink:0;
+}
+.cv-entry-org {
+  font-size:0.8rem; color:var(--accent);
+  margin-bottom:5px;
+}
+.cv-entry-desc {
+  font-size:0.82rem; color:var(--text2);
+  line-height:1.6;
+}
+
+/* ── TAGS ── */
+.cv-tags {
+  display:flex; flex-wrap:wrap; gap:4px;
+  margin-top:7px;
+}
+.cv-tag {
+  padding:2px 8px;
+  background:rgba(0,212,255,0.06);
+  border:1px solid rgba(0,212,255,0.15);
+  border-radius:2px;
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem; color:var(--text2);
+}
+.cv-tag.blue {
+  background:rgba(0,212,255,0.1);
+  border-color:rgba(0,212,255,0.3);
+  color:var(--accent);
+}
+
+/* ── SKILLS ── */
+.cv-skill-row { margin-bottom:10px; }
+.cv-skill-top {
+  display:flex; justify-content:space-between;
+  font-size:0.82rem; color:var(--text);
+  margin-bottom:4px;
+}
+.cv-skill-pct {
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem; color:var(--accent);
+}
+.cv-bar {
+  height:4px;
+  background:rgba(0,212,255,0.08);
+  border-radius:2px;
+  overflow:hidden;
+}
+.cv-bar-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:2px;
+  transition:width 1s ease;
+}
+
+/* ── PROJECTS ── */
+.cv-project {
+  margin-bottom:14px;
+  padding:10px 12px;
+  background:rgba(0,212,255,0.03);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 4px 4px 0;
+}
+.cv-project:last-of-type { margin-bottom:0; }
+.cv-project-name {
+  font-family:'Orbitron',monospace;
+  font-size:0.68rem; font-weight:700;
+  color:var(--text); margin-bottom:5px;
+}
+.cv-project-desc {
+  font-size:0.8rem; color:var(--text2);
+  line-height:1.55; margin-bottom:6px;
+}
+.cv-project-links {
+  display:flex; gap:8px; margin-top:6px;
+}
+.cv-proj-link {
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem; color:var(--accent);
+  text-decoration:none;
+  padding:2px 8px;
+  border:1px solid rgba(0,212,255,0.3);
+  border-radius:2px;
+  transition:all 0.2s;
+}
+.cv-proj-link:hover { background:rgba(0,212,255,0.1); }
+.cv-proj-link.gh { color:var(--text2); border-color:rgba(255,255,255,0.1); }
+.cv-proj-link.gh:hover { color:var(--text); }
+
+/* ── LIST ── */
+.cv-list {
+  list-style:none;
+  display:flex; flex-direction:column; gap:5px;
+}
+.cv-list li {
+  font-size:0.82rem; color:var(--text2);
+  display:flex; align-items:center; gap:7px;
+}
+.cv-list li::before {
+  content:'▸';
+  color:var(--accent); font-size:0.7rem; flex-shrink:0;
+}
+
+/* ── FOOTER ── */
+.cv-footer {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 22px;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+}
+.cv-footer-left {
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem; color:var(--text2);
+}
+.cv-footer-left span { color:var(--accent); }
+.cv-footer-right {
+  font-family:'Orbitron',monospace;
+  font-size:0.6rem; color:rgba(0,212,255,0.3);
+  letter-spacing:2px;
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background:#0d1620 !important; }
+  .top-bar { display:none !important; }
+  .cv-page-wrap { padding-top:0; }
+  .grid-bg, body::before { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a class="top-bar-logo" href="index.html">BS<span>.</span>dev</a>
+  <div class="top-bar-actions">
+    <span class="cv-type-badge">🤖 ROBOTICS &amp; IoT CV</span>
+    <a href="index.html" class="back-btn">← Back</a>
+    <button class="download-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+  </div>
+</div>
+
+<!-- CV WRAP -->
+<div class="cv-page-wrap">
+<div id="cvCard">
+
+  <!-- HEADER -->
+  <div class="cv-header">
+    <div class="cv-photo-col">
+      <div class="cv-photo-ring">
+        <div class="cv-photo">
+          <img src="profile.jpg" alt="Bilal Saqib"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:2.5rem;">🤖</div>
+        </div>
+      </div>
+      <div class="cv-contact-mini">
+        <div class="cv-contact-item">
+          <span class="ci-icon">📞</span>
+          <span>03085814616</span>
+        </div>
+        <div class="cv-contact-item">
+          <span class="ci-icon">✉</span>
+          <a href="mailto:bilalsaqib7153@gmail.com">bilalsaqib7153@gmail.com</a>
+        </div>
+        <div class="cv-contact-item">
+          <span class="ci-icon">🔗</span>
+          <a href="https://github.com/bilal-robotics" target="_blank">github.com/bilal-robotics</a>
+        </div>
+        <div class="cv-contact-item">
+          <span class="ci-icon">💼</span>
+          <a href="https://www.linkedin.com/in/bilal-robotics-iot/" target="_blank">linkedin/bilal-robotics-iot</a>
+        </div>
+        <div class="cv-contact-item">
+          <span class="ci-icon">🌐</span>
+          <a href="https://bilalsaqib.odoo.com" target="_blank">bilalsaqib.odoo.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-name-col">
+      <div class="cv-label">// ROBOTICS &amp; IoT ENGINEER</div>
+      <div class="cv-name">Bilal <span>Saqib</span></div>
+      <div class="cv-role">Robotics · IoT · Arduino · 3D Design</div>
+      <p class="cv-tagline">
+        Passionate <strong>Robotics student (6th Semester, Superior University Faisalabad)</strong> with hands-on experience in
+        <strong>Simulations, 3D Design, IoT-based projects</strong> and embedded systems.
+        Skilled in <strong>Arduino, ESP32/ESP8266, PID Control</strong> and sensor integration.
+      </p>
+      <div class="cv-top-skills">
+        <span class="cv-skill-pill">Arduino</span>
+        <span class="cv-skill-pill">ESP32</span>
+        <span class="cv-skill-pill">C/C++</span>
+        <span class="cv-skill-pill">PID Control</span>
+        <span class="cv-skill-pill">3D Design</span>
+        <span class="cv-skill-pill">IoT</span>
+        <span class="cv-skill-pill">Sensors</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="cv-body">
+
+    <!-- LEFT COLUMN -->
+    <div class="cv-col">
+
+      <!-- Education -->
+      <div class="cv-section-title"><span class="st-icon">🎓</span> Education</div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-header">
+          <div class="cv-entry-title">BS Computer Engineering</div>
+          <div class="cv-entry-date">2022 – Present</div>
+        </div>
+        <div class="cv-entry-org">Superior University, Faisalabad</div>
+        <div class="cv-entry-desc">6th Semester · Focus: Robotics, IoT Systems, Embedded Electronics, Control Systems</div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="cv-section-title"><span class="st-icon">⚡</span> Technical Skills</div>
+
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>Arduino / Embedded C++</span><span class="cv-skill-pct">90%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>ESP32 / ESP8266 / WiFi-BT</span><span class="cv-skill-pct">88%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>PID Control Tuning</span><span class="cv-skill-pct">85%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>Sensor Integration (IR/Ultrasonic)</span><span class="cv-skill-pct">88%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>3D Design / Simulations</span><span class="cv-skill-pct">82%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:82%"></div></div>
+      </div>
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>IoT Automation Systems</span><span class="cv-skill-pct">85%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="cv-skill-row">
+        <div class="cv-skill-top"><span>C / C++ Programming</span><span class="cv-skill-pct">83%</span></div>
+        <div class="cv-bar"><div class="cv-bar-fill" style="width:83%"></div></div>
+      </div>
+
+      <!-- Languages -->
+      <div class="cv-section-title"><span class="st-icon">🌍</span> Languages</div>
+      <ul class="cv-list">
+        <li>Urdu — Native</li>
+        <li>English — Professional</li>
+        <li>Punjabi — Native</li>
+      </ul>
+
+      <div class="cv-section-title" style="margin-top:16px;"><span class="st-icon">🎯</span> Interests</div>
+      <ul class="cv-list">
+        <li>Autonomous Robot Systems</li>
+        <li>IoT &amp; Smart Automation</li>
+        <li>3D Design &amp; Prototyping</li>
+        <li>Wireless Communication</li>
+      </ul>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="cv-col">
+
+      <!-- Projects -->
+      <div class="cv-section-title"><span class="st-icon">🚀</span> Robotics Projects</div>
+
+      <div class="cv-project">
+        <div class="cv-project-name">🦾 Line Following Robot — PID</div>
+        <div class="cv-project-desc">
+          Arduino-based line follower with IR sensors implementing a PID control algorithm for smooth, accurate navigation. Tuned for high-speed performance with minimal oscillation.
+        </div>
+        <div class="cv-tags">
+          <span class="cv-tag blue">Arduino</span>
+          <span class="cv-tag blue">PID</span>
+          <span class="cv-tag">IR Sensors</span>
+          <span class="cv-tag">C++</span>
+        </div>
+        <div class="cv-project-links">
+          <a class="cv-proj-link" href="https://bilalsaqib.odoo.com/blog/our-blog-1/line-follower-with-pid-1" target="_blank">🔗 Live Demo</a>
+          <a class="cv-proj-link gh" href="https://github.com/bilal-robotics/line-follower-robot-arduino" target="_blank">⌥ GitHub</a>
+        </div>
+      </div>
+
+      <div class="cv-project">
+        <div class="cv-project-name">🤚 Hand Gesture Control System</div>
+        <div class="cv-project-desc">
+          Gesture-based wireless control system using sensor glove. Maps hand movements to real-time robot commands over ESP8266 WiFi. Intuitive human-machine interface for robot control.
+        </div>
+        <div class="cv-tags">
+          <span class="cv-tag blue">ESP8266</span>
+          <span class="cv-tag blue">Gesture</span>
+          <span class="cv-tag">Wireless</span>
+          <span class="cv-tag">C++</span>
+        </div>
+        <div class="cv-project-links">
+          <a class="cv-proj-link" href="https://www.linkedin.com/in/bilal-robotics-iot/" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="cv-project">
+        <div class="cv-project-name">🍽️ Autonomous Waiter Robot</div>
+        <div class="cv-project-desc">
+          Fully autonomous robot designed for restaurant environments — navigates to tables, delivers orders, and interacts with customers. Uses ultrasonic sensors for safe navigation and path planning.
+        </div>
+        <div class="cv-tags">
+          <span class="cv-tag blue">Arduino</span>
+          <span class="cv-tag blue">Autonomous</span>
+          <span class="cv-tag">Ultrasonic</span>
+          <span class="cv-tag">Navigation</span>
+        </div>
+        <div class="cv-project-links">
+          <a class="cv-proj-link" href="https://www.linkedin.com/posts/bilal-robotics-iot_robotics-automation-linefollower-activity-7374518123753857024-RaZ3/" target="_blank">🔗 LinkedIn Post</a>
+        </div>
+      </div>
+
+      <!-- Certifications / Extra -->
+      <div class="cv-section-title" style="margin-top:8px;"><span class="st-icon">🏅</span> Extra Skills</div>
+      <ul class="cv-list">
+        <li>Hardware Prototyping &amp; PCB Wiring</li>
+        <li>WiFi / Bluetooth Jammer Design</li>
+        <li>Robotics Simulation Software</li>
+        <li>IoT-based Home Automation</li>
+      </ul>
+
+    </div><!-- /right -->
+  </div><!-- /cv-body -->
+
+  <!-- FOOTER -->
+  <div class="cv-footer">
+    <div class="cv-footer-left">Bilal Saqib · bilalsaqib7153@gmail.com · 03085814616 · <span>Open to Robotics Opportunities</span></div>
+    <div class="cv-footer-right">BS.dev — ROBO CV</div>
+  </div>
+
+</div><!-- /#cvCard -->
+</div><!-- /.cv-page-wrap -->
+
+<script>
+function downloadPDF() {
+  const btn = document.querySelector('.download-btn');
+  btn.innerHTML = '⏳ Generating...';
+  btn.disabled = true;
+  const element = document.getElementById('cvCard');
+  const opt = {
+    margin:      [8, 8, 8, 8],
+    filename:    'Bilal-Saqib-Robotics-IoT-CV.pdf',
+    image:       { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#0d1620' },
+    jsPDF:       { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak:   { mode: ['avoid-all','css','legacy'] }
+  };
+  html2pdf().set(opt).from(element).save().then(() => {
+    btn.innerHTML = '✅ Downloaded!';
+    setTimeout(() => { btn.innerHTML = '⬇ Download PDF'; btn.disabled = false; }, 2500);
+  });
+}
+</script>
+</body>
+</html>

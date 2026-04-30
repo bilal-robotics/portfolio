@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Bilal Saqib — Robotics & AI Engineer</title>
+<link rel="icon" type="image/x-icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">👨MU<span>.</span>Bilal</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active" onclick="setActive(this)">Home</a></li>
+    <li><a href="#projects" onclick="setActive(this)">Projects</a></li>
+    <li><a href="#gallery" onclick="setActive(this)">Gallery</a></li>
+    <li><a href="#contact" onclick="setActive(this)">Contact</a></li>
+    <li class="nav-cv">
+      <button class="nav-cv-btn">📄 CV / Resume ▾</button>
+      <div class="cv-dropdown">
+        <a href="cv-wordpress.html" target="_blank">💻 WordPress &amp; Custom Coding CV</a>
+        <a href="cv-robotics.html"  target="_blank">🤖 Robotics &amp; AI CV</a>
+      </div>
+    </li>
+  </ul>
+  <!-- ═══ THEME TOGGLE — ui-switch style ═══ -->
+  <!-- checked = light mode, unchecked = dark mode (default) -->
+  <label class="ui-switch" title="Toggle Theme">
+    <input type="checkbox" id="themeCheckbox" onchange="toggleTheme()">
+    <div class="slider">
+      <div class="circle"></div>
+    </div>
+  </label>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════
+     PAGE 1 — HOME / ABOUT
+═══════════════════════════ -->
+<section id="home">
+
+  <div class="hero-wrapper">
+    <div class="profile-side">
+      <div class="profile-orbit">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring2"></div>
+        <div class="profile-img-wrap">
+          <img src="thumbnails/img.jpg" alt="Muhammad Bilal Saqib"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="profile-placeholder" style="display:none">🤖</div>
+        </div>
+      </div>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        AVAILABLE FOR PROJECTS
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-tag">// ROBOTICS &amp; AI ENGINEER</div>
+      <div class="hero-name">Muhammad<br><span class="accent">Bilal Saqib</span></div>
+      <div class="hero-title">Python · Robotics · AI Developer</div>
+      <p class="hero-bio">
+        Passionate <strong>Robotics &amp; AI Engineer</strong> currently in 7th Semester at Superior University, Lahore.
+        Specializing in <strong>Python, AI/ML, Robotics Systems</strong> and Full-Stack Development.
+        Experienced intern at <strong>AI Soft Institute</strong> — building intelligent systems that bridge hardware and software.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary"><span>View-Projects</span></a>
+        <a href="#contact"  class="btn-outline">Contact Me..</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row scroll-reveal">
+    <div class="stat-card"><span class="stat-num">15+</span><div class="stat-label">Projects Completed</div></div>
+    <div class="stat-card"><span class="stat-num">7th</span><div class="stat-label">Semester — BS Robotics</div></div>
+    <div class="stat-card"><span class="stat-num">3+</span><div class="stat-label">Years Coding</div></div>
+    <div class="stat-card"><span class="stat-num">100%</span><div class="stat-label">Dedication</div></div>
+  </div>
+
+  <!-- INFO CARDS -->
+  <div class="info-grid">
+
+    <!-- Education -->
+    <div class="info-card scroll-reveal">
+      <div class="info-card-header">
+        <div class="info-card-icon">🎓</div>
+        <div class="info-card-title">Education</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">2023–Now</div>
+        <div class="tl-content">
+          <div class="tl-title">BS Robotics</div>
+          <div class="tl-sub">Superior University, Faisalabad<br>7th Semester · CGPA: 3.2</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">2021–2023</div>
+        <div class="tl-content">
+          <div class="tl-title">FSc Pre-Engineering</div>
+          <div class="tl-sub">Superior College Faisalabad</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">2019–2021</div>
+        <div class="tl-content">
+          <div class="tl-title">Matric (Science)</div>
+          <div class="tl-sub">Enamour High School, Faisalabad</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="info-card scroll-reveal">
+      <div class="info-card-header">
+        <div class="info-card-icon">⚡</div>
+        <div class="info-card-title">Core Skills</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Robotics (Arduino/ROS)</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>WordPress / PHP</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Python / AI &amp; ML</span><span class="skill-pct">81%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:81%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Django / Flask Backend</span><span class="skill-pct">77%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:77%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>JavaScript / React</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+    </div>
+
+    <!-------------------------------------------------------- Internship ------------------------------------------------------>
+    <div class="info-card scroll-reveal">
+      <div class="info-card-header">
+        <div class="info-card-icon">💼</div>
+        <div class="info-card-title">Internship</div>
+      </div>
+      <div class="intern-card">
+        <div class="intern-company">🏢 AI SOFT INSTITUTE</div>
+        <div class="intern-role">Python &amp; Robotics Intern</div>
+        <div class="intern-date">April-2025–Now · Faisalabad, PK</div>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text2);line-height:1.7;margin-top:12px;">
+        Worked on real-world AI & Robotics projects including computer vision, chatbot development, and automation scripts.
+        Gained hands-on experience in ML model deployment and Python backend systems.
+      </p>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">OpenCV</span>
+        <span class="proj-tag">Flask API</span>
+        <span class="proj-tag">Hardware</span>
+        <span class="proj-tag">IOT</span>
+      </div>
+    </div>
+
+  </div>
+  <!------------------------------------------------------- /info-grid ------------------------------------------->
+
+  <!-- TECH STACK -->
+  <div class="tech-section scroll-reveal">
+    <div class="section-heading">Tech Stack</div>
+    <div class="tech-pills">
+      <span class="tech-pill">Python</span>
+      <span class="tech-pill">TensorFlow</span>
+      <span class="tech-pill">OpenCV</span>
+      <span class="tech-pill">Pandas</span>
+      <span class="tech-pill">NumPy</span>
+      <span class="tech-pill hot">Arduino</span>
+      <span class="tech-pill hot">ROS</span>
+      <span class="tech-pill hot">Raspberry Pi</span>
+      <span class="tech-pill">Django</span>
+      <span class="tech-pill">Flask</span>
+      <span class="tech-pill">JavaScript</span>
+      <span class="tech-pill">WooCommerce</span>
+      <span class="tech-pill">Node.js</span>
+      <span class="tech-pill green">WordPress</span>
+      <span class="tech-pill green">MySQL</span>
+      <span class="tech-pill">Git / GitHub</span>
+      <span class="tech-pill">C++</span>
+    </div>
+  </div>
+
+  <!------------------------------------------------------ ═══ ORBITAL TIMELINE — What I Do ═══----------------------------- -->
+  <div class="orbital-section scroll-reveal">
+    <div class="section-heading"> What I Do</div>
+    <div class="orbital-wrapper" id="orbitalWrapper">
+
+      <!--------------------------------------------------- Central glowing core ----------------------------------------------->
+      <div class="orb-center">
+        <div class="orb-ping orb-ping1"></div>
+        <div class="orb-ping orb-ping2"></div>
+        <div class="orb-core-dot"></div>
+      </div>
+
+      <!------------------------------------------------------ Orbit ring ------------------------------------------------------>
+      <div class="orb-ring"></div>
+
+      <!-------------------------------------------------------- Nodes — JS will position these -------------------------------------->
+      <div class="orb-node" data-id="0" data-energy="95"
+           data-status="completed"
+           data-tags="Arduino,ROS,ESP32,PID,Sensors"
+           data-related="1,3"
+           data-date="2022–Now"
+           data-content="Building autonomous robots, embedded systems, and IoT solutions using Arduino, ESP32, ROS, and sensor fusion algorithms.">
+        <div class="orb-node-glow"></div>
+        <div class="orb-node-circle">🤖</div>
+        <div class="orb-node-label">Robotics & IoT</div>
+        <div class="orb-card">
+          <div class="orb-card-arrow"></div>
+          <div class="orb-card-top">
+            <span class="orb-badge status-completed">MASTERED</span>
+            <span class="orb-card-date">2022–Now</span>
+          </div>
+          <div class="orb-card-title">Hardware Intelligence</div>
+          <div class="orb-card-desc">Building autonomous robots, embedded systems, and IoT solutions using Arduino, ESP32, ROS, and sensor fusion algorithms.</div>
+          <div class="orb-energy-row">
+            <span>⚡ Expertise</span><span class="orb-energy-num">95%</span>
+          </div>
+          <div class="orb-energy-bar"><div class="orb-energy-fill" style="width:95%"></div></div>
+          <div class="orb-card-tags"><span>Arduino</span><span>ROS</span><span>ESP32</span><span>PID</span><span>Sensors</span></div>
+          <div class="orb-connected-label">⟶ Connected</div>
+          <div class="orb-connected-btns" data-links="1,3"></div>
+        </div>
+      </div>
+
+      <div class="orb-node" data-id="1" data-energy="81"
+           data-status="in-progress"
+           data-related="0,2"
+           data-date="2023–Now"
+           data-content="Developing AI-powered apps, ML models, computer vision systems, and NLP chatbots using Python ecosystem and deep learning frameworks.">
+        <div class="orb-node-glow"></div>
+        <div class="orb-node-circle">🐍</div>
+        <div class="orb-node-label">Python & AI/ML</div>
+        <div class="orb-card">
+          <div class="orb-card-arrow"></div>
+          <div class="orb-card-top">
+            <span class="orb-badge status-inprogress">IN PROGRESS</span>
+            <span class="orb-card-date">2023–Now</span>
+          </div>
+          <div class="orb-card-title">Intelligent Systems</div>
+          <div class="orb-card-desc">Developing AI-powered apps, ML models, computer vision systems, and NLP chatbots using Python ecosystem and deep learning frameworks.</div>
+          <div class="orb-energy-row">
+            <span>⚡ Expertise</span><span class="orb-energy-num">81%</span>
+          </div>
+          <div class="orb-energy-bar"><div class="orb-energy-fill" style="width:81%"></div></div>
+          <div class="orb-card-tags"><span>TensorFlow</span><span>OpenCV</span><span>Django</span><span>Flask</span><span>DeepFace</span></div>
+          <div class="orb-connected-label">⟶ Connected</div>
+          <div class="orb-connected-btns" data-links="0,2"></div>
+        </div>
+      </div>
+
+      <div class="orb-node" data-id="2" data-energy="92"
+           data-status="completed"
+           data-related="1,3"
+           data-date="2021–Now"
+           data-content="Crafting professional websites, e-commerce stores, and custom plugins using WordPress, WooCommerce, PHP, and modern frontend technologies.">
+        <div class="orb-node-glow"></div>
+        <div class="orb-node-circle">🌐</div>
+        <div class="orb-node-label">WordPress & Web</div>
+        <div class="orb-card">
+          <div class="orb-card-arrow"></div>
+          <div class="orb-card-top">
+            <span class="orb-badge status-completed">MASTERED</span>
+            <span class="orb-card-date">2021–Now</span>
+          </div>
+          <div class="orb-card-title">Digital Experiences</div>
+          <div class="orb-card-desc">Crafting professional websites, e-commerce stores, and custom plugins using WordPress, WooCommerce, PHP, and modern frontend technologies.</div>
+          <div class="orb-energy-row">
+            <span>⚡ Expertise</span><span class="orb-energy-num">92%</span>
+          </div>
+          <div class="orb-energy-bar"><div class="orb-energy-fill" style="width:92%"></div></div>
+          <div class="orb-card-tags"><span>WordPress</span><span>WooCommerce</span><span>PHP</span><span>Elementor</span><span>MySQL</span></div>
+          <div class="orb-connected-label">⟶ Connected</div>
+          <div class="orb-connected-btns" data-links="1,3"></div>
+        </div>
+      </div>
+
+      <div class="orb-node" data-id="3" data-energy="70"
+           data-status="in-progress"
+           data-related="0,2"
+           data-date="2022–Now"
+           data-content="Building interactive, responsive frontends with React, JavaScript animations, 3D effects, and modern CSS — turning designs into living experiences.">
+        <div class="orb-node-glow"></div>
+        <div class="orb-node-circle">💻</div>
+        <div class="orb-node-label">Frontend & UI</div>
+        <div class="orb-card">
+          <div class="orb-card-arrow"></div>
+          <div class="orb-card-top">
+            <span class="orb-badge status-inprogress">IN PROGRESS</span>
+            <span class="orb-card-date">2022–Now</span>
+          </div>
+          <div class="orb-card-title">Creative Interfaces</div>
+          <div class="orb-card-desc">Building interactive, responsive frontends with React, JavaScript animations, 3D effects, and modern CSS — turning designs into living experiences.</div>
+          <div class="orb-energy-row">
+            <span>⚡ Expertise</span><span class="orb-energy-num">70%</span>
+          </div>
+          <div class="orb-energy-bar"><div class="orb-energy-fill" style="width:70%"></div></div>
+          <div class="orb-card-tags"><span>React</span><span>JavaScript</span><span>Three.js</span><span>CSS3</span><span>GSAP</span></div>
+          <div class="orb-connected-label">⟶ Connected</div>
+          <div class="orb-connected-btns" data-links="0,2"></div>
+        </div>
+      </div>
+
+    </div><!-- /orbital-wrapper -->
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════
+     PAGE 2 — PROJECTS
+═══════════════════════════ -->
+<section id="projects">
+
+  <div class="page-header scroll-reveal">
+    <div class="page-tag">// my work</div>
+    <div class="page-title">Featured <span>Projects</span></div>
+    <p class="page-desc">A showcase of robotics systems, AI-powered apps, Python backends, and WordPress solutions built with precision and passion.</p>
+  </div>
+
+  <!-- ── VIEW ALL PROJECTS BUTTON — under header ── -->
+  <div class="view-all-wrap scroll-reveal" style="margin-bottom:2rem;">
+    <a href="projects.html" class="view-all-btn">
+      <span>🚀 View All Projects</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <p class="view-all-sub">Explore all 15+ projects across Robotics, AI, Python &amp; WordPress</p>
+  </div>
+
+  <div class="projects-grid" id="projGrid">
+
+    <!-- ── FEATURED: 2 Robotics ── -->
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/waiter robot smb robotic.webp" alt="Autonomous Waiter Robot" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🤖</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://tinyurl.com/2spaj968" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics/Automonus-Waiter-Robot" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Autonomous Waiter-Robot</div>
+        <p class="proj-desc">Arduino-based robot with IR sensors for line detection. Implements PID control algorithm for smooth navigation. WiFi-controlled via custom mobile interface.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span><span class="proj-tag">C++</span>
+          <span class="proj-tag">PID</span><span class="proj-tag">IR Sensors</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/self balancing smb robotic.webp" alt="Self-Balancing Robot" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🏎️</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://bilalsaqib.odoo.com/robo-projects" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics/self-_balancing-_robot" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Self-Balancing Robot</div>
+        <p class="proj-desc">Two-wheeled Self-Balancing Robot with real-time balance control algorithms. Demonstrates expertise in control systems, sensor fusion, and motor synchronization.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Hardware</span><span class="proj-tag">MPU6050</span>
+          <span class="proj-tag">Stepper Motors</span><span class="proj-tag">PID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED: 2 Python / AI ── -->
+    <div class="project-card python" data-cat="python">
+      <div class="proj-img">
+        <div class="proj-img-bg py-bg">
+          <img src="thumbnails/home.PNG" alt="Face Recognition Attendance" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🧠</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://grand-communication-production.up.railway.app/" class="proj-link-btn">Live Demo</a>
+          <a href="https://github.com/bilal-robotics/Sky-Management-System" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat python">PYTHON / AI</div>
+        <div class="proj-name">Sky-Managment-System</div>
+        <p class="proj-desc">Real-time flight tracking system or booking managment sysytem with <br>with their own user dashboard or admin login/signup .</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">login-form</span>
+          <span class="proj-tag">Flask</span><span class="proj-tag">database</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card python" data-cat="python">
+      <div class="proj-img">
+        <div class="proj-img-bg py-bg">
+          <img src="thumbnails/piano.PNG" alt="AI Chatbot NLP" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">💬</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://piano-tunes.vercel.app/" class="proj-link-btn">Live Demo</a>
+          <a href="https://github.com/bilal-robotics/-Piano-Tunes" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat python">PYTHON / AI</div>
+        <div class="proj-name">Piano-Tunes game</div>
+        <p class="proj-desc">Piano tune game created with Python and Flask</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">NLTK</span>
+          <span class="proj-tag">Flask</span><span class="proj-tag">JS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED: 2 WordPress ── -->
+    <div class="project-card wp" data-cat="wp">
+      <div class="proj-img">
+        <div class="proj-img-bg wp-bg">
+          <img src="thumbnails/Delta Garments.PNG" alt="Delta Garments" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🛒</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://www.deltagarments.com.pk/" class="proj-link-btn">Live Demo</a>
+          <a href="https://github.com/bilal-robotics/" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat wp">WORDPRESS</div>
+        <div class="proj-name">Delta Garments-Store</div>
+        <p class="proj-desc">Custom-designed corporate website inspired by Delta Garments, featuring a premium UI/UX, product showcase (50+ items), inquiry-based system, optional WooCommerce integration, JazzCash/EasyPaisa payment options, and advanced inventory management..</p>
+        <div class="proj-tags">
+          <span class="proj-tag">WordPress</span><span class="proj-tag">WooCommerce</span>
+          <span class="proj-tag">PHP</span><span class="proj-tag">Custom-Coding</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card wp" data-cat="wp">
+      <div class="proj-img">
+        <div class="proj-img-bg wp-bg">
+          <img src="thumbnails/rf2f.PNG" alt="rb2b" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🏥</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://www.rb2b.com/" class="proj-link-btn">Live Demo</a>
+          <a href="https://github.com/bilal-robotics" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat wp">WORDPRESS</div>
+        <div class="proj-name">The Western Baking Affairs</div>
+        <p class="proj-desc">The Western Baking Affairs is a baking training institute in Pakistan that teaches Western baking skills, food safety, and recipe development.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">WordPress</span><span class="proj-tag">Elementor</span>
+          <span class="proj-tag">PHP</span><span class="proj-tag">MySQl</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /projects-grid -->
+
+
+</section>
+
+<!-- ═══════════════════════════
+     GALLERY — Portfolio Layout
+═══════════════════════════ -->
+<section id="gallery">
+
+  <div class="pg-wrap scroll-reveal">
+
+    <!-- Header -->
+    <div class="pg-header">
+      <div class="page-tag">// visual showcase</div>
+      <h2 class="pg-title">Browse my <span>Gallery</span></h2>
+      <a href="gallery.html" class="pg-archive-btn">
+        View Gallery 
+        <span class="pg-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- Desktop: 3D Overlapping Fan -->
+    <div class="pg-desktop-stage" id="pgDesktopStage">
+      <div class="pg-fan-track" id="pgFanTrack">
+        <div class="pg-fan" id="pgFan">
+
+          
+          <div class="pg-card" data-label="💬 NLP Chatbot Engine" onclick="openLightbox(this)">
+            <img src="thumbnails/home.PNG" alt="Sky-Management-System">
+            <div class="pg-card-overlay"><span class="pg-card-label">Airplane Mangemnet sytem</span></div>
+          </div>
+          
+          <div class="pg-card" data-label="🧠 Self balancing " onclick="openLightbox(this)">
+            <img src="thumbnails/spider-robot smb robotic.jpg" alt="spider robot">
+            <div class="pg-card-overlay"><span class="pg-card-label">🧠 Spider Robot</span></div>
+          </div>
+          <div class="pg-card" data-label="⚡ Patient Monitoring IoT" onclick="openLightbox(this)">
+            <img src="thumbnails/patient care smb robotic.png" alt="IoT System">
+            <div class="pg-card-overlay"><span class="pg-card-label">⚡ Patient Monitoring IoT</span></div>
+          </div>
+          
+          <div class="pg-card" data-label="🤖 Autonomous Waiter Robot" onclick="openLightbox(this)">
+            <img src="thumbnails/waiter robot smb robotic.webp" alt="Autonomous Robot">
+            <div class="pg-card-overlay"><span class="pg-card-label">🤖 Autonomous Waiter Robot</span></div>
+          </div>
+          
+          <div class="pg-card" data-label="Drone" onclick="openLightbox(this)">
+            <img src="thumbnails/drone.webp" alt="Drone">
+            <div class="pg-card-overlay"><span class="pg-card-label">✈️ Drone</span></div>
+          </div>
+          <div class="pg-card" data-label="🛒 E-Commerce Platform" onclick="openLightbox(this)">
+            <img src="thumbnails/ecomm.PNG" alt="E-Commerce">
+            <div class="pg-card-overlay"><span class="pg-card-label">🛒 E-Commerce Platform</span></div>
+          </div>
+
+          <div class="pg-card" data-label="🎹 Piano -Game" onclick="openLightbox(this)">
+            <img src="thumbnails/piano.PNG" alt="game">
+            <div class="pg-card-overlay"><span class="pg-card-label">Piano-Game</span></div>
+          </div>
+
+           <div class="pg-card" data-label="💬airpalne management system" onclick="openLightbox(this)">
+            <img src="thumbnails/home.PNG" alt="Sky-Management-System">
+            <div class="pg-card-overlay"><span class="pg-card-label">Airplane Mangemnet sytem</span></div>
+          </div>
+
+          <div class="pg-card" data-label="capexfund" onclick="openLightbox(this)">
+            <img src="thumbnails/capex.PNG" alt="capexfund Site">
+            <div class="pg-card-overlay"><span class="pg-card-label">capexfund services Site</span></div>
+          </div>
+
+          <div class="pg-card" data-label="🔧 Hardware Development" onclick="openLightbox(this)">
+            <img src="thumbnails/grow.PNG" alt="store">
+            <div class="pg-card-overlay"><span class="pg-card-label">GROW-E-commerece</span></div>
+          </div>
+
+
+        </div>
+      </div><!-- /pg-fan-track -->
+    </div><!-- /desktop stage -->
+
+
+
+    <!-- Mobile: Auto-scroll Marquee -->
+    <div class="pg-marquee-wrap">
+      <div class="pg-marquee" id="pgMarquee">
+
+        <div class="pg-marquee-track" id="pgTrack">
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop&q=80','🤖 Autonomous Waiter Robot')">
+            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop&q=80" alt="Robot" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop&q=80','🧠 Face Recognition AI')">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop&q=80" alt="AI" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=600&fit=crop&q=80','🛒 E-Commerce Platform')">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=600&fit=crop&q=80" alt="Ecommerce" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop&q=80','⚡ Patient Monitoring IoT')">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop&q=80" alt="IoT" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&q=80','💬 NLP Chatbot')">
+            <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&q=80" alt="Chatbot" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80','📊 Analytics Platform')">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80" alt="Analytics" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800&h=600&fit=crop&q=80','🏎️ Self-Balancing Robot')">
+            <img src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800&h=600&fit=crop&q=80" alt="Robot" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=600&fit=crop&q=80','🏥 Medical Clinic Site')">
+            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=600&fit=crop&q=80" alt="Medical" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop&q=80','🔧 Hardware Development')">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop&q=80" alt="Hardware" loading="lazy">
+          </div>
+          <div class="pg-m-card" onclick="openLightboxSrc('https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=800&h=600&fit=crop&q=80','🌐 WooCommerce Store')">
+            <img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=800&h=600&fit=crop&q=80" alt="WooCommerce" loading="lazy">
+          </div>
+        </div><!-- /track (cloned by JS) -->
+
+      </div>
+    </div><!-- /marquee -->
+
+  </div><!-- /pg-wrap -->
+
+  <!-- LIGHTBOX (shared) -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+      <div class="lightbox-label" id="lightboxLabel"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════
+     PAGE 3 — CONTACT
+═══════════════════════════ -->
+<section id="contact">
+  <div class="page-header scroll-reveal">
+    <div class="page-tag">// get in touch</div>
+    <div class="page-title">Let's <span>Connect</span></div>
+    <p class="page-desc">Open to freelance projects, internships, and collaborations in Robotics, AI, and Web Development.</p>
+  </div>
+
+  <div class="contact-layout scroll-reveal">
+    <div class="contact-info">
+      <h3>DIRECT LINKS</h3>
+      <p>Reach out anytime — I respond within 24 hours. Let's build something extraordinary together.</p>
+      <div class="contact-links">
+        <a href="https://github.com/bilal-robotics" target="_blank" class="contact-link github">
+          <span class="link-icon">🐙</span>
+          <div class="link-info">
+            <div class="link-platform">GITHUB</div>
+            <div class="link-handle">github.com/bilal-robotics</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/bilal-robotics-iot/" target="_blank" class="contact-link linkedin">
+          <span class="link-icon">🔗</span>
+          <div class="link-info">
+            <div class="link-platform">LINKEDIN</div>
+            <div class="link-handle">linkedin.com/in/bilal-robotics-iot</div>
+          </div>
+        </a>
+        <a href="mailto:bilalsaqib7153@email.com" class="contact-link email">
+          <span class="link-icon">📧</span>
+          <div class="link-info">
+            <div class="link-platform">EMAIL</div>
+            <div class="link-handle">bilalsaqib7153@email.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <div class="form-title">Send <span>Message</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-input" type="text" placeholder="Your Name" id="fName">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="your@email.com" id="fEmail">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input class="form-input" type="text" placeholder="Project Collaboration / Hiring..." id="fSubject">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project or opportunity..." id="fMsg"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">⚡ SEND MESSAGE</button>
+    </div>
+  </div>
+
+  <div class="social-grid scroll-reveal">
+    <a href="https://github.com/bilal-robotics"    target="_blank" class="social-card">
+      <span class="s-icon">🐙</span><div class="s-name">GITHUB</div><div class="s-handle">@bilal-robotics</div>
+    </a>
+    <a href="https://linkedin.com/in/bilal-robotics-iot" target="_blank" class="social-card">
+      <span class="s-icon">💼</span><div class="s-name">LINKEDIN</div><div class="s-handle">bilal-robotics-iot</div>
+    </a>
+    <a href="https://muhammad-bilal-saqib.github.io"  target="_blank" class="social-card">
+      <span class="s-icon">🌐</span><div class="s-name">WEBSITE</div><div class="s-handle">@muhammad-bilal-saqib</div>
+    </a>
+    <a href="https://wa.me/923001234567" target="_blank" class="social-card">
+      <span class="s-icon">💬</span><div class="s-name">WHATSAPP</div><div class="s-handle">+92 300 123 4567</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MU.Bilal</div>
+  <div class="footer-text">
+    Built with  by Muhammad Bilal Saqib · Robotics &amp; AI Engineer · Superior University Faisalabad
+  </div>
+</footer>
+
+<div class="toast" id="toast">✅ Message sent! I'll reply within 24 hours.</div>
+
+<script src="script.js"></script>
+</body>
+</html>

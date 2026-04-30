@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Projects — MU.Bilal | Robotics & AI Engineer</title>
+<link rel="icon" type="image/x-icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ── Page-specific styles for projects.html ── */
+.projects-page-wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 100px 20px 60px;
+}
+
+/* Back button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+  padding: 8px 16px;
+  border-radius: 5px;
+  margin-bottom: 40px;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+.back-btn:hover {
+  background: var(--accent);
+  color: #000;
+}
+.back-btn svg { width: 16px; height: 16px; }
+
+/* Page header */
+.all-proj-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.all-proj-tag {
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.all-proj-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.all-proj-title span { color: var(--accent); }
+.all-proj-desc {
+  color: var(--text2);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Stats row */
+.proj-stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 30px 0 50px;
+  flex-wrap: wrap;
+}
+.proj-stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 28px;
+  text-align: center;
+}
+.proj-stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+.proj-stat-lbl {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text2);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* Filter tabs — reuse existing .proj-tabs style from style.css */
+
+/* No results message */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  display: none;
+}
+.no-results h3 {
+  font-family: 'Orbitron', monospace;
+  color: var(--text2);
+  margin-bottom: 10px;
+}
+
+/* Active count badge */
+.count-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text2);
+  text-align: center;
+  margin-bottom: 24px;
+}
+.count-badge span { color: var(--accent); font-weight: bold; }
+</style>
+</head>
+
+<body>
+<div class="grid-bg"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="projects-page-wrap">
+
+  <!-- Back Button -->
+  <a href="index.html#projects" class="back-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    BACK TO HOME
+  </a>
+
+  <!-- Header -->
+  <div class="all-proj-header">
+    <div class="all-proj-tag">// complete portfolio</div>
+    <div class="all-proj-title">All <span>Projects</span></div>
+    <p class="all-proj-desc">Every project I've built — from autonomous robots and AI systems to full-stack web apps and WordPress solutions.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="proj-stats-row">
+    <div class="proj-stat">
+      <div class="proj-stat-num">15+</div>
+      <div class="proj-stat-lbl">TOTAL PROJECTS</div>
+    </div>
+    <div class="proj-stat">
+      <div class="proj-stat-num">6</div>
+      <div class="proj-stat-lbl">ROBOTICS</div>
+    </div>
+    <div class="proj-stat">
+      <div class="proj-stat-num">3</div>
+      <div class="proj-stat-lbl">PYTHON / AI</div>
+    </div>
+    <div class="proj-stat">
+      <div class="proj-stat-num">3</div>
+      <div class="proj-stat-lbl">WORDPRESS</div>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="proj-tabs scroll-reveal" style="margin-bottom:10px;">
+    <button class="tab-btn active" onclick="filterProj('all',this)">All Projects</button>
+    <button class="tab-btn" onclick="filterProj('robo',this)">🤖 Robotics</button>
+    <button class="tab-btn" onclick="filterProj('python',this)">🐍 Python / AI</button>
+    <button class="tab-btn" onclick="filterProj('wp',this)">🌐 WordPress</button>
+  </div>
+
+  <!-- Count -->
+  <div class="count-badge" id="countBadge">Showing <span id="visibleCount">12</span> projects</div>
+
+  <!-- ══════════════════════════════
+       ALL PROJECTS GRID
+  ══════════════════════════════ -->
+  <div class="projects-grid" id="projGrid">
+
+    <!-- ════ ROBOTICS ════ -->
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/waiter robot.webp" alt="Autonomous Waiter Robot" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🤖</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://tinyurl.com/2spaj968" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics/Automonus-Waiter-Robot" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Autonomous Waiter-Robot</div>
+        <p class="proj-desc">Arduino-based robot with IR sensors for line detection. Implements PID control algorithm for smooth navigation. WiFi-controlled via custom mobile interface.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span><span class="proj-tag">C++</span>
+          <span class="proj-tag">PID</span><span class="proj-tag">IR Sensors</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/robotics arm.jpg" alt="5DOF-Robotic-Arm" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🦾</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://t.ly/yT64D" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Sign-Language Translator (5-DOF Arm)</div>
+        <p class="proj-desc">Arduino-based 5-DOF Robotic Arm implementing a multi-axis PID control algorithm for precise and smooth joint movement. Custom WiFi-controlled mobile interface for real-time manipulation and inverse kinematics-based positioning.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Servo</span><span class="proj-tag">C++</span>
+          <span class="proj-tag">Angles</span><span class="proj-tag">Inverse Kinematics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/hand gesture.jpg" alt="Voice Integrated Robotics" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🖐️</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://t.ly/yT64D" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Voice Integrated Robotics</div>
+        <p class="proj-desc">Nano-based Gesture-Controlled Robotic System using Hand Wave Signals and Finger-Tracking. Integrated Voice Command module translates finger movements into real-time spoken feedback via onboard speaker.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Serial-Conversion</span><span class="proj-tag">C++</span>
+          <span class="proj-tag">Signal-Waves</span><span class="proj-tag">Amp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/patient care.png" alt="Patient Monitoring System" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🏥</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics/patient_care" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS / IOT</div>
+        <div class="proj-name">Patient Monitoring System</div>
+        <p class="proj-desc">IoT-enabled Patient Monitoring System with real-time healthcare tracking and automated care management. ESP32 + Blynk integration for remote health data visualization.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">ESP32</span><span class="proj-tag">Blynk</span>
+          <span class="proj-tag">Sensors</span><span class="proj-tag">IOT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/drone.webp" alt="Mini Drone" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🚁</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://tinyurl.com/2spaj968" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Mini Drone</div>
+        <p class="proj-desc">ESP32/Arduino Nano based Micro-Drone with 6-Axis IMU. Stabilized PID control algorithm for flight balance and altitude hold. Fully maneuverable via custom WiFi-based mobile interface for real-time flight control.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span><span class="proj-tag">C++</span>
+          <span class="proj-tag">PID</span><span class="proj-tag">MPU6050</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card robo" data-cat="robo">
+      <div class="proj-img">
+        <div class="proj-img-bg robo-bg">
+          <img src="thumbnails/self balancing.webp" alt="Self-Balancing Robot" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🏎️</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="https://bilalsaqib.odoo.com/robo-projects" class="proj-link-btn">More Info</a>
+          <a href="https://github.com/bilal-robotics/self-_balancing-_robot" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat robo">ROBOTICS</div>
+        <div class="proj-name">Self-Balancing Robot</div>
+        <p class="proj-desc">Two-wheeled Self-Balancing Robot with real-time balance control algorithms. Demonstrates expertise in control systems, sensor fusion, and motor synchronization.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">UNO</span><span class="proj-tag">MPU6050</span>
+          <span class="proj-tag">Stepper Motors</span><span class="proj-tag">PID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PYTHON / AI ════ -->
+    <div class="project-card python" data-cat="python">
+      <div class="proj-img">
+        <div class="proj-img-bg py-bg">
+          <img src="thumbnails/face-recognition.jpg" alt="Face Recognition Attendance" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🧠</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">Live Demo</a>
+          <a href="#" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat python">PYTHON / AI</div>
+        <div class="proj-name">Face Recognition Attendance System</div>
+        <p class="proj-desc">Real-time face detection &amp; recognition using DeepFace + OpenCV. Django REST API backend, React frontend dashboard. Auto-marks attendance with 97% accuracy.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">DeepFace</span>
+          <span class="proj-tag">Django</span><span class="proj-tag">React</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card python" data-cat="python">
+      <div class="proj-img">
+        <div class="proj-img-bg py-bg">
+          <img src="thumbnails/chatbot.jpg" alt="AI Chatbot NLP" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">💬</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">Live Demo</a>
+          <a href="#" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat python">PYTHON / AI</div>
+        <div class="proj-name">AI Chatbot with NLP Engine</div>
+        <p class="proj-desc">Custom NLP chatbot using Python, NLTK, and Transformers. Flask REST API backend with JavaScript frontend. Intent classification and context-aware responses.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">NLTK</span>
+          <span class="proj-tag">Flask</span><span class="proj-tag">JS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card python" data-cat="python">
+      <div class="proj-img">
+        <div class="proj-img-bg py-bg">
+          <img src="thumbnails/analytics.jpg" alt="Student Analytics Platform" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">📊</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">Live Demo</a>
+          <a href="#" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat python">PYTHON / BACKEND</div>
+        <div class="proj-name">Student Data Analytics Platform</div>
+        <p class="proj-desc">Full-stack Django + React app for academic data analysis. Interactive charts with Matplotlib/Chart.js. REST API with JWT auth. Predictive GPA analysis using ML models.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Django</span><span class="proj-tag">React</span>
+          <span class="proj-tag">PostgreSQL</span><span class="proj-tag">ML</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ WORDPRESS ════ -->
+    <div class="project-card wp" data-cat="wp">
+      <div class="proj-img">
+        <div class="proj-img-bg wp-bg">
+          <img src="thumbnails/ecommerce.jpg" alt="E-Commerce Store" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🛒</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">Live Demo</a>
+          <a href="#" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat wp">WORDPRESS</div>
+        <div class="proj-name">E-Commerce Store — Electronics</div>
+        <p class="proj-desc">Complete WooCommerce store with custom theme, 50+ products, payment gateway integration (JazzCash/EasyPaisa), and inventory management plugin.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">WordPress</span><span class="proj-tag">WooCommerce</span>
+          <span class="proj-tag">PHP</span><span class="proj-tag">CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card wp" data-cat="wp">
+      <div class="proj-img">
+        <div class="proj-img-bg wp-bg">
+          <img src="thumbnails/clinic.jpg" alt="Medical Clinic Website" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🏥</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">Live Demo</a>
+          <a href="#" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat wp">WORDPRESS</div>
+        <div class="proj-name">Medical Clinic Website</div>
+        <p class="proj-desc">Professional healthcare website with appointment booking system, doctor profiles, multilingual support (Urdu/English), and HIPAA-compliant contact forms.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">WordPress</span><span class="proj-tag">Elementor</span>
+          <span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card wp" data-cat="wp">
+      <div class="proj-img">
+        <div class="proj-img-bg wp-bg">
+          <img src="thumbnails/ecommerce.jpg" alt="Restaurant WordPress Site" class="proj-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="proj-emoji-fallback" style="display:none">🍽️</span>
+        </div>
+        <div class="proj-img-overlay">
+          <a href="#" class="proj-link-btn">Live Demo</a>
+          <a href="#" class="proj-link-btn ghost">GitHub</a>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-cat wp">WORDPRESS</div>
+        <div class="proj-name">Restaurant Business Website</div>
+        <p class="proj-desc">Custom WordPress restaurant site with online menu, table reservation system, Google Maps integration, and mobile-optimized layout. SEO-optimized for local search rankings.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">WordPress</span><span class="proj-tag">PHP</span>
+          <span class="proj-tag">SEO</span><span class="proj-tag">Elementor</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /projects-grid -->
+
+  <!-- No results msg -->
+  <div class="no-results" id="noResults">
+    <h3>No projects found in this category</h3>
+    <p style="color:var(--text2)">Try selecting a different filter above.</p>
+  </div>
+
+</div><!-- /projects-page-wrap -->
+
+<script>
+// ── Cursor Glow ──
+document.addEventListener('mousemove', e => {
+  const g = document.getElementById('cursorGlow');
+  if (g) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; }
+});
+
+// ── Filter Logic ──
+// Yahan sab se important concept: data-cat attribute check karna
+function filterProj(cat, btn) {
+  // Step 1: Saare buttons se "active" class hatao
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  
+  // Step 2: Jo button click hua, usse "active" class do
+  btn.classList.add('active');
+  
+  // Step 3: Har project card check karo
+  const cards = document.querySelectorAll('.project-card');
+  let visibleCount = 0;
+
+  cards.forEach((card, i) => {
+    // cat === 'all' matlab sab dikhao
+    // warna card ka data-cat match karo
+    const isMatch = (cat === 'all') || (card.dataset.cat === cat);
+
+    if (isMatch) {
+      card.style.display = 'flex';
+      // Stagger animation — har card thodi der baad fade in ho
+      card.style.animationDelay = `${visibleCount * 0.07}s`;
+      card.style.animation = 'none';
+      // Force reflow (browser ko batao animation reset ho)
+      card.offsetHeight;
+      card.style.animation = 'fadeUp 0.4s ease forwards';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  // Count update karo
+  document.getElementById('visibleCount').textContent = visibleCount;
+  document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+// ── Scroll Reveal (same as main site) ──
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+
+// Stagger project cards on load
+document.querySelectorAll('.project-card').forEach((card, i) => {
+  card.style.animationDelay = `${i * 0.07}s`;
+  card.classList.add('scroll-reveal');
+  revealObserver.observe(card);
+});
+</script>
+
+</body>
+</html>

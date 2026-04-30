@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MU.Bilal | Responsive Portfolio Gallery</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+    /* Root Colors */
+:root {
+    --bg-color: #020817;
+    --accent-color: #00E5FF;
+    --card-border: #1e293b;
+    --text-main: #ffffff;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background Grid */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+}
+
+/* Layout */
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px 10px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+}
+
+.header p {
+    color: #8892b0;
+    margin-top: 10px;
+}
+
+/* 🔽 Button Smaller */
+.back-home {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid var(--accent-color);
+    padding: 7px 13px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    background: var(--accent-color);
+    color: #000;
+}
+
+/* Desktop Gallery */
+.gallery-wrapper {
+    display: flex;
+    gap: 12px;
+    height: 380px;
+    margin-bottom: 25px;
+}
+
+.option {
+    flex: 1;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--card-border);
+    background-size: cover;
+    background-position: center;
+    transition: all 0.5s ease;
+    position: relative;
+}
+
+.option.active {
+    flex: 5;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.2);
+}
+
+/* Overlay FIX */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    opacity: 1;
+}
+
+/* Content */
+.content {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-box {
+    min-width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent-color);
+}
+
+/* 🔥 Text Fix */
+.text-info {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: 0.4s;
+}
+
+.option.active .text-info {
+    opacity: 1 !important;
+    transform: translateX(0);
+}
+
+/* Tablet */
+/* 📱 Mobile & Small Screen FIX (Below 774px) */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px 5px; /* Side spaces kam kar di taake width barh jaye */
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    .gallery-wrapper {
+       flex-direction: column;
+        height: auto !important; /* Row ki fixed height khatam */
+        gap: 15px;
+        padding: 0 10px;
+        display: flex !important;
+
+     .option {
+        width: 100% !important;
+        height: 100px !important; /* Band card ki choti height */
+        flex: none !important;
+        border-radius: 12px;
+        transition: height 0.5s ease-in-out; /* Smooth expansion */
+        position: relative;
+    }
+
+    .option.active {
+        height: 280px !important; 
+        border-color: var(--accent-color);
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+    }
+    /* Overlay mobile par hamesha wazay rahe */
+    .overlay {
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 30%, transparent);
+        padding: 15px;
+        height: 100%;
+    }
+
+    /* 🔥 TEXT FIX: Mobile par hamesha nazar aaye */
+    .text-info {
+        opacity: 1 !important;
+        transform: translateX(0);
+        white-space: normal; /* Text wrap ho sake */
+    }
+
+    .icon-box {
+        min-width: 38px;
+        height: 38px;
+        
+    }
+
+    .text-info h3 {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+}
+
+    .text-info p {
+        font-size: 0.8rem;
+        margin: 0;
+        color: #00E5FF;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i> BACK TO HOME
+    </a>
+
+    <div class="header">
+        <h1>Innovation Gallery</h1>
+        <p>Showcasing my work in Robotics, AI, and Electronics</p>
+    </div>
+
+    <div id="gallery-container"></div>
+
+</div>
+
+<script>
+
+const projects = [
+    { 
+  title: "Autonomous Bot", 
+  desc: "PID Controller System", 
+  icon: "fa-robot", 
+  img: "./gallery/waiter.PNG" 
+},
+      { 
+  title: "Women-Security", 
+  desc: "IOT-Project", 
+  icon: "fa-robot", 
+  img: "./gallery/women.png"
+},
+      { 
+  title: "Robotics Arm", 
+  desc: "Servo,s -control", 
+  icon: "fa-robot", 
+  img: "./gallery/robotics-arm.jpg" 
+},
+      { 
+  title: "Mini-Drone", 
+  desc: "Callibraton", 
+  icon: "fa-robot", 
+  img: "./gallery/drone.webp" 
+},
+    { 
+  title: "spider-Robot", 
+  desc: "Angel-Movment", 
+  icon: "fa-robot", 
+  img: "./gallery/spider-robot.jpg" 
+},
+    { 
+  title: "Piano-tunes", 
+  desc: "flask-Project", 
+  icon: "fa-robot", 
+  img: "./gallery/piano.png" 
+},
+  { 
+  title: "Airplane-Managment", 
+  desc: "Live tracking/Booking", 
+  icon: "fa-robot", 
+  img: "./gallery/sky-admin.png" 
+},
+
+
+  { 
+  title: "Wastern", 
+  desc: "Services-Site", 
+  icon: "fa-robot", 
+  img: "./gallery/waetern.png" 
+},
+     { 
+  title: "Ecommerece-Site", 
+  desc: "Booking-Platform", 
+  icon: "fa-robot", 
+  img: "./gallery/Delta-Garments.PNG" 
+},
+ { 
+  title: "Services", 
+  desc: "Services-Site", 
+  icon: "fa-robot", 
+  img: "./gallery/capex.png" 
+},
+  
+{ 
+  title: "Data-Montoring", 
+  desc: "solar-projects", 
+  icon: "fa-robot", 
+  img: "./gallery/data-monitring.jpeg" 
+},
+{ 
+  title: "eSelf-Balncing", 
+  desc: "Balacing-Project", 
+  icon: "fa-robot", 
+  img: "./gallery/self-balancing.png" 
+},
+    { 
+  title: "CNC-Machine", 
+  desc: "Drawing-Project", 
+  icon: "fa-robot", 
+  img: "./gallery/cnc-machine.png" 
+},
+{ 
+  title: "Custom circuit design", 
+  desc: "Circuit-Design", 
+  icon: "fa-robot", 
+  img: "./gallery/arduino.jpeg" 
+},
+{ 
+  title: "Data-Montoring", 
+  desc: "solar-projects", 
+  icon: "fa-robot", 
+  img: "./gallery/data-monitring.jpeg" 
+},
+{ 
+  title: "ServiceSelf-Balncing", 
+  desc: "SBalacing-Project", 
+  icon: "fa-robot", 
+  img: "./gallery/self-balancing.png" 
+},
+    { title: "Industrial Arm", desc: "6-DOF Robotics", icon: "fa-cogs", img: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800" },
+    { title: "Portfolio Web", desc: "Modern Portfolio", icon: "fa-code", img: "https://images.unsplash.com/photo-1551033406-611cf9a28f67?w=800" },
+    { title: "Solar Power", desc: "Green Energy Tech", icon: "fa-sun", img: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800" },
+    { title: "FYP Final Project", desc: "Robotics Thesis", icon: "fa-graduation-cap", img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800" }
+];
+
+const container = document.getElementById('gallery-container');
+
+for (let i = 0; i < projects.length; i += 5) {
+    const row = document.createElement('div');
+    row.className = 'gallery-wrapper';
+
+    projects.slice(i, i + 5).forEach((p, index) => {
+        const card = document.createElement('div');
+        card.className = `option ${index === 0 ? 'active' : ''}`;
+        card.style.backgroundImage = `url(${p.img})`;
+
+        card.innerHTML = `
+            <div class="overlay">
+                <div class="content">
+                    <div class="icon-box"><i class="fas ${p.icon}"></i></div>
+                    <div class="text-info">
+                        <h3>${p.title}</h3>
+                        <p>${p.desc}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        card.onclick = () => {
+            row.querySelectorAll('.option').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+        };
+
+        row.appendChild(card);
+    });
+
+    container.appendChild(row);
+}
+
+</script>
+
+</body>
+</html>
